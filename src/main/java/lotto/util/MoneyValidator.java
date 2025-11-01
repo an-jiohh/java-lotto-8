@@ -5,6 +5,8 @@ import lotto.exception.InputBlankException;
 import lotto.exception.MoneyUnitDivideException;
 import lotto.exception.MoneyZeroException;
 
+import static lotto.constant.constants.LOTTO_PRICE;
+
 public class MoneyValidator {
     public static void validateReadLine(String readline){
         checkBlack(readline);
@@ -32,7 +34,7 @@ public class MoneyValidator {
     }
 
     private static void checkDivideUnit(int money){
-        if(money % 1000 != 0){
+        if(money % LOTTO_PRICE != 0){
             throw new MoneyUnitDivideException();
         }
     }

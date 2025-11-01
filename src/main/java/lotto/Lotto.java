@@ -16,5 +16,8 @@ public class Lotto {
         }
     }
 
-    // TODO: 추가 기능 구현
+    public String getNumbersPrintFormat() {
+        List<String> parsedNumbers = numbers.stream().map((number) -> Integer.toString(number)).toList();
+        return "[" + String.join(", ", parsedNumbers) + "]";
+    }
 }
