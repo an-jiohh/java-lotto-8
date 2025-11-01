@@ -42,7 +42,7 @@ public class LottoNumberValidator {
     }
 
     private static void checkDigit(String readLine){
-        String[] winningNumbers = readLine.split(String.valueOf(constants.SEPARATOR));
+        String[] winningNumbers = readLine.split(String.valueOf(SEPARATOR));
         for(String numbers:winningNumbers){
             isTokenDigit(numbers);
         }
