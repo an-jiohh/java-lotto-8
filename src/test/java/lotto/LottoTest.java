@@ -1,6 +1,9 @@
 package lotto;
 
 import lotto.domain.Lotto;
+import lotto.domain.Rank;
+import lotto.domain.WinningLotto;
+import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -22,5 +25,39 @@ class LottoTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-    // TODO: 추가 기능 구현에 따른 테스트 코드 작성
+    @Test
+    void 로또_숫자가_포함되어_있는지_확인한다(){
+        //given
+        Lotto lotto = new Lotto(List.of(1,2,3,4,5,6));
+        int target = 3;
+        boolean expect = true;
+        //when
+        boolean result = lotto.isContainNumber(target);
+        //then
+        Assertions.assertThat(result).isEqualTo(expect);
+    }
+
+    @Test
+    void 로또_두개_같은_숫자_카운트(){
+        //given
+        Lotto lotto1 = new Lotto(List.of(1,2,3,4,5,6));
+        Lotto lotto2 = new Lotto(List.of(3,4,5,6,7,8));
+        int expect = 4;
+        //when
+        int result = lotto1.countMatchNumbers(lotto2);
+        //then
+        Assertions.assertThat(result).isEqualTo(expect);
+    }
+
+    @Test
+    @DisplayName("당첨 등수 계산")
+    void calculate_rank() {
+        //given
+        Lotto lotto = new Lotto(List.of(1,2,3,4,5,7));
+        WinningLotto winning = new WinningLotto(new Lotto(List.of(1,2,3,4,5,6)), 7);
+        //when
+        Rank rank = lotto.calculateRank(winning);
+        //then
+        Assertions.assertThat(rank).isEqualTo(Rank.FIVE_AND_BONUS_MATCH);
+    }
 }

@@ -1,6 +1,9 @@
 package lotto.domain;
 
+import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class Lottos {
     private final List<Lotto> lottos;
@@ -21,5 +24,21 @@ public class Lottos {
             sb.append("\n");
         }
         return sb.toString();
+    }
+
+    /*
+    getter 미사용
+    일급컬렉션의 핵심 : 리스트에 대한 행위를 해당 객체가 책임지는 것
+    -> 일급 컬렉션 내부에서 당첨 개수를 계산하는 메서드를 활용
+     */
+    public Map<Rank, Integer> calculateResult(WinningLotto winningLotto){
+        Map<Rank, Integer> result = new EnumMap<>(Rank.class);
+
+        for(Lotto lotto:lottos){
+            Rank rank = lotto.calculateRank(winningLotto);
+            Integer rankCount = result.getOrDefault(rank, 0);
+            result.put(rank, rankCount+1);
+        }
+        return result;
     }
 }

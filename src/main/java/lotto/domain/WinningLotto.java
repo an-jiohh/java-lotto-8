@@ -13,7 +13,11 @@ public class WinningLotto {
         this.bonusNumber = bonusNumber;
     }
 
-    public boolean isContainNumber(Integer number){
-        return winningNumbers.isContainNumber(number);
+    public Lotto getWinningNumbers() {
+        return winningNumbers;
+    }
+
+    public Integer getBonusNumber() {
+        return bonusNumber;
     }
 }

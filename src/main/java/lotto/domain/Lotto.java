@@ -20,6 +20,16 @@ public class Lotto {
         return numbers.contains(number);
     }
 
+    public int countMatchNumbers(Lotto matchTarget){
+        return (int) numbers.stream().filter(matchTarget::isContainNumber).count();
+    }
+
+    public Rank calculateRank(WinningLotto winningLotto){
+        int matchCount = this.countMatchNumbers(winningLotto.getWinningNumbers());
+        boolean bonus = this.isContainNumber(winningLotto.getBonusNumber());
+        return Rank.of(matchCount, bonus);
+    }
+
     public String getNumbersPrintFormat() {
         List<String> parsedNumbers = numbers.stream().map((number) -> Integer.toString(number)).toList();
         return "[" + String.join(", ", parsedNumbers) + "]";
