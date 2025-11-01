@@ -7,9 +7,10 @@ import lotto.util.MoneyValidator;
 
 public class MoneyService {
 
-    public Money fetchValidatedMoney(String readLine){
+    public Money fetchValidatedMoney(){
         while(true){
             try {
+                String readLine = Console.readLine();
                 MoneyValidator.validateReadLine(readLine);
                 int money = parseMoneyStringToInt(readLine);
                 MoneyValidator.validateMoney(money);
