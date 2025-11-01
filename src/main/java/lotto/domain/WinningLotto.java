@@ -1,9 +1,5 @@
 package lotto.domain;
 
-import lotto.Lotto;
-
-import java.util.List;
-
 public class WinningLotto {
     private final Lotto winningNumbers;
     private Integer bonusNumber;

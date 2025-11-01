@@ -1,8 +1,7 @@
 package lotto.service;
 
 import camp.nextstep.edu.missionutils.Console;
-import lotto.Lotto;
-import lotto.domain.WinningLotto;
+import lotto.domain.Lotto;
 import lotto.exception.DataTypeRangeException;
 import lotto.util.LottoNumberValidator;
 import static lotto.constant.constants.SEPARATOR;

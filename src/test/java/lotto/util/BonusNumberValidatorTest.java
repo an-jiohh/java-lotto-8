@@ -1,7 +1,6 @@
 package lotto.util;
 
-import lotto.Lotto;
-import lotto.domain.WinningLotto;
+import lotto.domain.Lotto;
 import lotto.exception.NumberDuplicateException;
 import lotto.exception.NumberRangeException;
 import org.assertj.core.api.Assertions;
@@ -11,8 +10,6 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import java.util.Arrays;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 class BonusNumberValidatorTest {
     private Lotto winningLotto;

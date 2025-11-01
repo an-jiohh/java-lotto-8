@@ -1,7 +1,6 @@
 package lotto.util;
 
-import lotto.Lotto;
-import lotto.domain.WinningLotto;
+import lotto.domain.Lotto;
 import lotto.exception.IncludeCharException;
 import lotto.exception.InputBlankException;
 import lotto.exception.NumberDuplicateException;
