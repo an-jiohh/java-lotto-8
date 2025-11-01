@@ -10,6 +10,10 @@ public class WinningLotto {
         this.numbers = numbers;
     }
 
+    public boolean isContainNumber(Integer number){
+        return numbers.contains(number);
+    }
+
     public String getNumbersPrintFormat() {
         List<String> parsedNumbers = numbers.stream().map((number) -> Integer.toString(number)).toList();
         return "[" + String.join(", ", parsedNumbers) + "]";
