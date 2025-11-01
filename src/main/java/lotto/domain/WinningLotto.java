@@ -1,21 +1,23 @@
 package lotto.domain;
 
+import lotto.Lotto;
+
 import java.util.List;
 
 public class WinningLotto {
-    private final List<Integer> numbers;
+    private final Lotto winningNumbers;
     private Integer bonusNumber;
 
-    public WinningLotto(List<Integer> numbers) {
-        this.numbers = numbers;
+    public WinningLotto(Lotto winningNumbers) {
+        this.winningNumbers = winningNumbers;
+    }
+
+    public WinningLotto(Lotto winningNumbers, Integer bonusNumber) {
+        this.winningNumbers = winningNumbers;
+        this.bonusNumber = bonusNumber;
     }
 
     public boolean isContainNumber(Integer number){
-        return numbers.contains(number);
-    }
-
-    public String getNumbersPrintFormat() {
-        List<String> parsedNumbers = numbers.stream().map((number) -> Integer.toString(number)).toList();
-        return "[" + String.join(", ", parsedNumbers) + "]";
+        return winningNumbers.isContainNumber(number);
     }
 }

@@ -1,5 +1,6 @@
 package lotto.util;
 
+import lotto.Lotto;
 import lotto.domain.WinningLotto;
 import lotto.exception.IncludeCharException;
 import lotto.exception.InputBlankException;
@@ -14,7 +15,7 @@ public class BonusNumberValidator {
         checkDigit(readLine);
     }
 
-    public static void validateBonusNumber(int bonus, WinningLotto winningLottos) {
+    public static void validateBonusNumber(int bonus, Lotto winningLottos) {
         validateBonusDuplicateLotto(bonus, winningLottos);
         validateBonusRange(bonus);
     }
@@ -40,7 +41,7 @@ public class BonusNumberValidator {
         }
     }
 
-    private static void validateBonusDuplicateLotto(int bonus, WinningLotto winningLottos) {
+    private static void validateBonusDuplicateLotto(int bonus, Lotto winningLottos) {
         if(winningLottos.isContainNumber(bonus)){
             throw new NumberDuplicateException();
         }

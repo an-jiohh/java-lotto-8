@@ -1,6 +1,7 @@
 package lotto.service;
 
 import camp.nextstep.edu.missionutils.Console;
+import lotto.Lotto;
 import lotto.domain.WinningLotto;
 import lotto.exception.DataTypeRangeException;
 import lotto.util.LottoNumberValidator;
@@ -12,14 +13,14 @@ import java.util.stream.Collectors;
 
 public class WinningNumberService {
 
-    public WinningLotto fetchWinningNumber(){
+    public Lotto fetchWinningNumber(){
         while (true){
             try{
                 String readLine = Console.readLine();
                 LottoNumberValidator.validateReadLine(readLine);
                 List<Integer> winningNumbers = validateParseNumbers(readLine);
                 LottoNumberValidator.validateLottoNumber(winningNumbers);
-                return new WinningLotto(winningNumbers);
+                return new Lotto(winningNumbers);
             } catch (IllegalArgumentException ex){
                 System.out.println(ex.getMessage());
             }
