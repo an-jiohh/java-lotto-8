@@ -6,7 +6,7 @@ import lotto.exception.InputBlankException;
 import lotto.exception.NumberDuplicateException;
 import lotto.exception.NumberRangeException;
 
-import static lotto.constant.constants.*;
+import static lotto.constant.Constants.*;
 
 public class BonusNumberValidator {
     public static void validateBonusReadLine(String readLine){

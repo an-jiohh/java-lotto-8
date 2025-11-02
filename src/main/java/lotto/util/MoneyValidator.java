@@ -5,7 +5,7 @@ import lotto.exception.InputBlankException;
 import lotto.exception.MoneyUnitDivideException;
 import lotto.exception.MoneyZeroException;
 
-import static lotto.constant.constants.LOTTO_PRICE;
+import static lotto.constant.Constants.LOTTO_PRICE;
 
 public class MoneyValidator {
     public static void validateReadLine(String readline){

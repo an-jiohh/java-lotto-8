@@ -1,13 +1,12 @@
 package lotto.util;
 
-import lotto.constant.constants;
 import lotto.exception.*;
 
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import static lotto.constant.constants.*;
+import static lotto.constant.Constants.*;
 
 public class LottoNumberValidator {
 

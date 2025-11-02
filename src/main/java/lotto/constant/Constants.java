@@ -1,6 +1,6 @@
 package lotto.constant;
 
-public class constants {
+public class Constants {
     public final static int LOTTO_NUMBER_SIZE = 6;
     public final static int LOTTO_NUMBER_RANGE_START = 1;
     public final static int LOTTO_NUMBER_RANGE_END = 45;
