@@ -1,5 +1,9 @@
 package lotto.domain;
 
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
+
 public enum Rank {
     ZERO_MATCH(0, 0L, "0"),
     ONE_MATCH(0, 0L, "0"),
@@ -49,5 +53,11 @@ public enum Rank {
 
     public String getSeparatePrize() {
         return separatePrize;
+    }
+
+    public static List<Rank> sortRank() {
+        Rank[] ranks = Rank.values();
+        Arrays.sort(ranks, Comparator.comparingLong(Rank::getPrize));
+        return Arrays.stream(ranks).filter(rank -> rank.getPrize() != 0).toList();
     }
 }
