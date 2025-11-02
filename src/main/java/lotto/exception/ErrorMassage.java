@@ -9,6 +9,7 @@ public enum ErrorMassage {
     NUMBER_DUPLICATION_EXCEPTION_MESSAGE("[ERROR] 중복된 숫자가 존재합니다."),
     NUMBER_RANGE_EXCEPTION_MESSAGE("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다."),
     NUMBER_SIZE_EXCEPTION_MESSAGE("[ERROR] 로또 번호는 6자리 숫자여야 합니다."),
+    NULL_POINTER_EXCEPTION_MASSAGE("[ERROR] 서버 오류가 발생하였습니다."),
     INVALID_SEPARATOR_EXCEPTION_MESSAGE("[ERROR] 쉼표를 잘못사용하였습니다.");
 
 
