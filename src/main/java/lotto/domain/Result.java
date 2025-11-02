@@ -1,9 +1,7 @@
 package lotto.domain;
 
 import java.security.PublicKey;
-import java.util.EnumMap;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 import static lotto.exception.ErrorMassage.NULL_POINTER_EXCEPTION_MASSAGE;
 
@@ -45,6 +43,15 @@ public class Result {
             profit += (rank.getPrize() * rankResult.get(rank));
         }
         return profit;
+    }
+
+    public List<String> fetchMatchResult() {
+        List<Rank> ranks = Rank.sortRank();
+        List<String> result = new ArrayList<>();
+        ranks.forEach(rank -> {
+            result.add(rank.getPresentPrize() + "-" + rankResult.get(rank) + "개");
+        });
+        return result;
     }
 }
 
