@@ -4,7 +4,9 @@ import camp.nextstep.edu.missionutils.Console;
 import lotto.domain.Lotto;
 import lotto.exception.DataTypeRangeException;
 import lotto.util.LottoNumberValidator;
-import static lotto.constant.constants.SEPARATOR;
+
+import static lotto.constant.MessageConstants.ASK_WINNING_NUMBER_ENTER;
+import static lotto.constant.Constants.SEPARATOR;
 
 import java.util.Arrays;
 import java.util.List;
@@ -15,6 +17,7 @@ public class WinningNumberService {
     public Lotto fetchWinningNumber(){
         while (true){
             try{
+                System.out.println(ASK_WINNING_NUMBER_ENTER);
                 String readLine = Console.readLine();
                 LottoNumberValidator.validateReadLine(readLine);
                 List<Integer> winningNumbers = validateParseNumbers(readLine);

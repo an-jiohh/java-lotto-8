@@ -6,10 +6,13 @@ import lotto.domain.WinningLotto;
 import lotto.exception.DataTypeRangeException;
 import lotto.util.BonusNumberValidator;
 
+import static lotto.constant.MessageConstants.ASK_BONUS_NUMBER_ENTER;
+
 public class BonusNumberService {
     public WinningLotto fetchValidatedBonus(Lotto winningLotto){
         while (true){
             try {
+                System.out.println(ASK_BONUS_NUMBER_ENTER);
                 String readLine = Console.readLine();
                 BonusNumberValidator.validateBonusReadLine(readLine);
                 int bonusNumber = validateParseNumber(readLine);

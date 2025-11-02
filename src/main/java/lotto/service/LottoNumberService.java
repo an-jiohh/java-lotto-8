@@ -8,10 +8,12 @@ import lotto.domain.Money;
 import java.util.ArrayList;
 import java.util.List;
 
-import static lotto.constant.constants.*;
+import static lotto.constant.MessageConstants.LOTTO_PURCHASE;
+import static lotto.constant.Constants.*;
 
 public class LottoNumberService {
     public Lottos createLottos(Money money){
+        System.out.println(money.getAmount() / LOTTO_PRICE + LOTTO_PURCHASE);
         List<Lotto> lottos = new ArrayList<>();
         while (money.canBuyLotto()){
             money.buyLotto();

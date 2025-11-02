@@ -5,11 +5,14 @@ import lotto.domain.Money;
 import lotto.exception.DataTypeRangeException;
 import lotto.util.MoneyValidator;
 
+import static lotto.constant.MessageConstants.ASK_COST_ENTER;
+
 public class MoneyService {
 
     public Money fetchValidatedMoney(){
         while(true){
             try {
+                System.out.println(ASK_COST_ENTER);
                 String readLine = Console.readLine();
                 MoneyValidator.validateReadLine(readLine);
                 int money = parseMoneyStringToInt(readLine);
