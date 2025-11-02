@@ -2,6 +2,7 @@ package lotto.domain;
 
 import lotto.util.LottoNumberValidator;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Lotto {
@@ -9,7 +10,8 @@ public class Lotto {
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
-        this.numbers = numbers;
+        this.numbers = new ArrayList<>(numbers);
+        this.numbers.sort(Integer::compare);
     }
 
     private void validate(List<Integer> numbers) {

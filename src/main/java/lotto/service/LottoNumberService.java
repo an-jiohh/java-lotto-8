@@ -25,7 +25,6 @@ public class LottoNumberService {
     private Lotto createRandomNumbers(){
         List<Integer> randomNumbers = Randoms.pickUniqueNumbersInRange(LOTTO_NUMBER_RANGE_START, LOTTO_NUMBER_RANGE_END, LOTTO_NUMBER_SIZE);
         ArrayList<Integer> lotto = new ArrayList<>(randomNumbers); //불변을 형변환하기 위해 형변환(요구사항 상 정렬 필요)
-        lotto.sort(Integer::compare);
         return new Lotto(lotto);
     }
 }
