@@ -45,13 +45,14 @@ public class Result {
         return profit;
     }
 
-    public List<String> fetchMatchResult() {
+    public String getMatchResultPrintFormat() {
+        StringBuilder result = new StringBuilder();
         List<Rank> ranks = Rank.sortRank();
-        List<String> result = new ArrayList<>();
         ranks.forEach(rank -> {
-            result.add(rank.getPresentPrize() + "-" + rankResult.get(rank) + "개");
+            result.append(rank.getPresentPrize()).append(" - ").append(rankResult.get(rank)).append("개");
+            result.append("\n");
         });
-        return result;
+        return result.toString();
     }
 }
 
