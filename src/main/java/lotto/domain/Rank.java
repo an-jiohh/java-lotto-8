@@ -8,21 +8,21 @@ public enum Rank {
     ZERO_MATCH(0, 0L, "0"),
     ONE_MATCH(0, 0L, "0"),
     TWO_MATCH(0, 0L, "0"),
-    THREE_MATCH(3, 5000L, "5,000"),
-    FOUR_MATCH(4, 50000L, "50,000"),
-    FIVE_MATCH(5, 1500000L, "1,500,000"),
-    SIX_MATCH(6, 2000000000L, "2,000,000,000"),
-    FIVE_AND_BONUS_MATCH(5, 30000000L, "30,000,000");
+    THREE_MATCH(3, 5000L, "3개 일치 (5,000원)"),
+    FOUR_MATCH(4, 50000L, "4개 일치 (50,000원)"),
+    FIVE_MATCH(5, 1500000L, "5개 일치 (1,500,000원)"),
+    SIX_MATCH(6, 2000000000L, "6개 일치 (2,000,000,000원)"),
+    FIVE_AND_BONUS_MATCH(5, 30000000L, "5개 일치, 보너스 볼 일치 (30,000,000원)");
 
 
     final private int count;
     final private long prize;
-    final private String separatePrize;
+    final private String presentPrize;
 
-    Rank(int count, long prize, String separatePrize) {
+    Rank(int count, long prize, String presentPrize) {
         this.count = count;
         this.prize = prize;
-        this.separatePrize = separatePrize;
+        this.presentPrize = presentPrize;
     }
 
     public static Rank of(int matchCount, boolean hasBonus){
@@ -51,8 +51,8 @@ public enum Rank {
         return prize;
     }
 
-    public String getSeparatePrize() {
-        return separatePrize;
+    public String getPresentPrize() {
+        return presentPrize;
     }
 
     public static List<Rank> sortRank() {

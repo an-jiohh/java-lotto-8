@@ -13,7 +13,7 @@ import static lotto.constant.Constants.*;
 
 public class LottoNumberService {
     public Lottos createLottos(Money money){
-        System.out.println(money.getAmount() / LOTTO_PRICE + LOTTO_PURCHASE);
+        System.out.println("\n" + money.getAmount() / LOTTO_PRICE + LOTTO_PURCHASE);
         List<Lotto> lottos = new ArrayList<>();
         while (money.canBuyLotto()){
             money.buyLotto();
