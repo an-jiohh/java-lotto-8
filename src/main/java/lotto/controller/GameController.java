@@ -36,7 +36,7 @@ public class GameController {
 
     private void printResult(Result result, Money money){
         System.out.println(MessageConstants.RESULT_OVERVIEW);
-        System.out.println(result.getMatchResultPrintFormat());
+        System.out.print(result.getMatchResultPrintFormat());
         float profit = result.calculateProfitPercent(money);
         System.out.printf(MessageConstants.PROFIT_MESSAGE,profit);
     }
