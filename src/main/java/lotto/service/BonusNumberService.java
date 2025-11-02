@@ -16,7 +16,6 @@ public class BonusNumberService {
                 String readLine = Console.readLine();
                 BonusNumberValidator.validateBonusReadLine(readLine);
                 int bonusNumber = validateParseNumber(readLine);
-                BonusNumberValidator.validateBonusNumber(bonusNumber, winningLotto);
                 return new WinningLotto(winningLotto, bonusNumber);
             } catch (IllegalArgumentException ex){
                 System.out.println(ex.getMessage());

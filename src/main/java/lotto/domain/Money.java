@@ -1,5 +1,7 @@
 package lotto.domain;
 
+import lotto.util.MoneyValidator;
+
 import static lotto.constant.Constants.LOTTO_PRICE;
 
 public class Money {
@@ -8,6 +10,7 @@ public class Money {
     private final int startMoney;
 
     public Money(int amount) {
+        MoneyValidator.validateMoney(amount);
         this.amount = amount;
         this.startMoney = amount;
     }

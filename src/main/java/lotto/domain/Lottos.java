@@ -5,11 +5,20 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static lotto.exception.ErrorMassage.NULL_POINTER_EXCEPTION_MASSAGE;
+
 public class Lottos {
     private final List<Lotto> lottos;
 
     public Lottos(List<Lotto> lottos){
+        validate(lottos);
         this.lottos = lottos;
+    }
+
+    private void validate(List<Lotto> lottos){
+        if(lottos == null){
+            throw new NullPointerException(NULL_POINTER_EXCEPTION_MASSAGE.getMessage());
+        }
     }
 
     public int getLottosCount(){

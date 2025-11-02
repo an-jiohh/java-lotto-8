@@ -1,5 +1,7 @@
 package lotto.domain;
 
+import lotto.util.BonusNumberValidator;
+
 public class WinningLotto {
     private final Lotto winningNumbers;
     private Integer bonusNumber;
@@ -9,6 +11,7 @@ public class WinningLotto {
     }
 
     public WinningLotto(Lotto winningNumbers, Integer bonusNumber) {
+        BonusNumberValidator.validateBonusNumber(bonusNumber, winningNumbers);
         this.winningNumbers = winningNumbers;
         this.bonusNumber = bonusNumber;
     }

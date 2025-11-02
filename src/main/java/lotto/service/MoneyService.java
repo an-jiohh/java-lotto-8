@@ -16,7 +16,6 @@ public class MoneyService {
                 String readLine = Console.readLine();
                 MoneyValidator.validateReadLine(readLine);
                 int money = parseMoneyStringToInt(readLine);
-                MoneyValidator.validateMoney(money);
                 return new Money(money);
             } catch (IllegalArgumentException ex){
                 System.out.println(ex.getMessage());

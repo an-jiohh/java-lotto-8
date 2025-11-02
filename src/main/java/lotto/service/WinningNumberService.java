@@ -21,7 +21,6 @@ public class WinningNumberService {
                 String readLine = Console.readLine();
                 LottoNumberValidator.validateReadLine(readLine);
                 List<Integer> winningNumbers = validateParseNumbers(readLine);
-                LottoNumberValidator.validateLottoNumber(winningNumbers);
                 return new Lotto(winningNumbers);
             } catch (IllegalArgumentException ex){
                 System.out.println(ex.getMessage());
