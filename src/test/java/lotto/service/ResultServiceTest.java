@@ -3,11 +3,15 @@ package lotto.service;
 import lotto.domain.*;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
+import java.util.ArrayList;
 import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.*;
+import java.util.stream.Stream;
 
 class ResultServiceTest {
     ResultService resultService;
@@ -39,5 +43,31 @@ class ResultServiceTest {
         Assertions.assertThat(result.getCount(Rank.THREE_MATCH)).isEqualTo(1);
         Assertions.assertThat(result.getCount(Rank.ZERO_MATCH)).isEqualTo(1);
 
+    }
+
+    @ParameterizedTest
+    @DisplayName("결과를 비교하여 가져올 수 있다.")
+    @MethodSource("fetchValidatedBonusTestValue")
+    void fetchValidatedBonusTest(List<Integer> numbers, List<Integer> winningNumbers, int bonusNumbers, int costNumber,
+                                 Rank except) {
+        //given
+        List<Lotto> lottosFactory = new ArrayList<>();
+        lottosFactory.add(new Lotto(numbers));
+        Lottos lottos = new Lottos(lottosFactory);
+        Money cost = new Money(costNumber);
+
+        Lotto winningNumber = new Lotto(winningNumbers);
+        WinningLotto winningLotto = new WinningLotto(winningNumber, bonusNumbers);
+        //when
+        Result result = resultService.createResult(lottos, winningLotto);
+        //then
+        Assertions.assertThat(result.calculateProfitPercent(cost)).isEqualTo((float) except.getPrize() / cost.getAmount() * 100);
+    }
+
+    private static Stream<Arguments> fetchValidatedBonusTestValue() {
+        return Stream.of(
+                Arguments.of(List.of(1, 2, 3, 4, 5, 6), List.of(1, 2, 3, 4, 5, 6), 9, 1000, Rank.SIX_MATCH),
+                Arguments.of(List.of(30, 41, 42, 43, 44, 29), List.of(30, 41, 42, 43, 44, 45), 29, 1000, Rank.FIVE_AND_BONUS_MATCH)
+        );
     }
 }
