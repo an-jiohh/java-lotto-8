@@ -28,4 +28,29 @@ class ResultTest {
             Assertions.assertThat(result.getCount(r)).isEqualTo(0);
         }
     }
+
+    @Test
+    void 수익률_계산_기능_테스트(){
+        //given
+        Map<Rank, Integer> set = new EnumMap<>(Rank.class);
+        set.put(Rank.THREE_MATCH, 1);
+        Result test = new Result(set);
+        Money money = new Money(8000);
+        //when
+        float result = test.calculateProfitPercent(money);
+        //then
+        Assertions.assertThat(result).isEqualTo(62.5f);
+    }
+
+    @Test
+    void 수익률이_없을때_테스트(){
+        //given
+        Map<Rank, Integer> set = new EnumMap<>(Rank.class);
+        Result test = new Result(set);
+        Money money = new Money(8000);
+        //when
+        float result = test.calculateProfitPercent(money);
+        //then
+        Assertions.assertThat(result).isEqualTo(0f);
+    }
 }

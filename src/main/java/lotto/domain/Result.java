@@ -3,6 +3,7 @@ package lotto.domain;
 import java.security.PublicKey;
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.Set;
 
 import static lotto.exception.ErrorMassage.NULL_POINTER_EXCEPTION_MASSAGE;
 
@@ -29,6 +30,21 @@ public class Result {
 
     public int getCount(Rank rank){
         return rankResult.get(rank);
+    }
+
+    public float calculateProfitPercent(Money money){
+        long profit = sumProfit();
+        int startMoney = money.getStartMoney();
+        return (float) profit / startMoney * 100;
+    }
+
+    private long sumProfit() {
+        long profit = 0L;
+        Set<Rank> ranks = rankResult.keySet();
+        for(Rank rank : ranks){
+            profit += (rank.getPrize() * rankResult.get(rank));
+        }
+        return profit;
     }
 }
 

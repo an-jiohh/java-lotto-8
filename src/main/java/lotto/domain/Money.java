@@ -5,9 +5,11 @@ import static lotto.constant.constants.LOTTO_PRICE;
 public class Money {
 
     private int amount;
+    private final int startMoney;
 
     public Money(int amount) {
         this.amount = amount;
+        this.startMoney = amount;
     }
 
     public int getAmount() {
@@ -24,5 +26,9 @@ public class Money {
         }
         this.amount -= LOTTO_PRICE;
         return this.amount;
+    }
+
+    public int getStartMoney(){
+        return this.startMoney;
     }
 }
